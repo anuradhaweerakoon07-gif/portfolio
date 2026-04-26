@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Personal Portfolio Website</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/2f964f1c97.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="header">
+    <div class="container">
+        <nav>
+            <img src="images/logo.jpeg" class="logo">
+            <ul id="sidemenu">
+                <li><a href="#header">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <i class="fa-solid fa-x"onclick="closeMenu()"></i>
+            </ul>
+            <i class="fa-solid fa-bars" onclick="openMenu()"></i>
+        </nav>
+        <div class="header-text">
+            <p>Undergraduate UOM</p>
+            <h1>Hi,I'm<br><span>Anuradha</span> Shaminda</h1>
+            <h1>From Sri Lanka</h1>
+        </div>
+    </div>
+</div>
+
+<!--about-->
+<div class="about"></div>
+ <div id="about">
+    <div class="container">
+        <div class="row">
+            <div class="about-col-1">
+                <img src="images/user.jpeg">
+            </div>
+            <div class="about-col-2">
+                <h1 class="sub-title">About Me</h1>
+                <p>I am a motivated and creative individual with a strong interest in technology, electronics, and innovation. I enjoy working on practical projects such as smart systems and continuously improving my skills in programming and design. Alongside my technical interests, I run a small business creating handmade scented candles, where I combine creativity with entrepreneurship. I am always eager to learn new things and turn ideas into real-world solutions.</p>
+            </div>
+        </div>
+    </div>
+ </div>   
+ <!--blog-->
+<div id="blog">
+    <div class="container">
+        <div class="row">
+            <div class="blog-col-1">
+                <img src="images/Gemini_Generated_Image_azrjpcazrjpcazrj.png">
+            </div>
+            <div class="blog-col-2">
+                <h1 class="sub-title">My Blog</h1>
+                <p>I share my thoughts, experiences, and insights on technology, electronics, innovation, and entrepreneurship through my blog on Medium. From project tutorials to personal reflections, I aim to inspire and educate readers. Check out my latest posts and join the conversation!</p>
+                <a href="https://medium.com/@anuradhaweerakoon07" class="btn btn2">Visit My Blog</a>
+            </div>
+        </div>
+    </div>
+</div>
+    
+<!-- contact section design-->
+<div id="contact">
+    <div class="container">
+        <div class="row">
+            <div class="contact-left">
+                <h1 class="sub-title">Contact Me</h1>
+                <p><i class="fa-solid fa-paper-plane"></i>anuradhaweerakoon07@gmail.com</p>
+                <p><i class="fa-solid fa-phone"></i>0702976484 / 0762586412</p>
+                <div class="social-icons">
+                    <a href="https://web.facebook.com/anuradha.weerakoon.2025"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.threads.com/@anuradha_weerakoon24"><i class="fa-brands fa-threads"></i></a>
+                    <a href="https://www.instagram.com/anuradha_weerakoon24?igsh=MXJyZ2NqNmlyNXZveg=="><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/anuradha-weerakoon-5676ba39b?utm_source=share_via&utm_content=profile&utm_medium=member_android"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+                <a href="" download class="btn btn2">Download CV</a>
+            </div>
+            <div class="contact-right"></div>
+             <form name="submit-to-google-sheet"> 
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea rows="6" name="message" placeholder="Your Message"></textarea>
+                <button type="submit" class="btn btn2">Submit</button>
+             </form>
+             <span id="msg"></span>
+
+        </div>
+    </div>
+    <div class="copyright">
+        <p>Copyright © 2026Anuradha Shaminda</p>
+</div>
+
+<script src="portfolio.js"></script>
+
+
+
+<script>
+	const scriptURL = 'https://script.google.com/macros/s/AKfycbx9n2s8l7mXoVh1a3j5qLZt0e9v6u2kH8z5g/exec'
+	const form = document.forms['submit-to-google-sheet']
+
+	form.addEventListener('submit', e => {
+		e.preventDefault()
+		fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+			.then(response => response.json())
+			.then(response => console.log('Success!', response))
+			.catch(error => console.error('Error!', error.message))
+	})
+</script>
+
+<script>
+    var tablinks = document.getElementsByClassName("tab-links");
+    var tabcontents = document.getElementsByClassName("tab-contents");
+     const msg = document.getElementById("msg");
+    function opentab(tabname){
+        for(tablink of tablinks){
+            tablink.classList.remove("active-link");
+        }
+        for(tabcontent of tabcontents){
+            tabcontent.classList.remove("active-tab");
+        }
+        event.currentTarget.classList.add("active-link");
+        document.getElementById(tabname).classList.add("active-tab");
+     }
+
+</script>
+<script>
+    var sidemenu = document.getElementById("sidemenu");
+
+    function openMenu(){
+        sidemenu.style.right = "0";
+    }
+    function closeMenu(){
+        sidemenu.style.right = "-200px";
+    }
+</script>
+</body>
+</html>
+
+
